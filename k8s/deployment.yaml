@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ops-app
+  annotations:
+    devname: "Subhojit Das"
+    devmail: "subhojit05das@gmail.com"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ops-app
+  template:
+    metadata:
+      labels:
+        app: ops-app
+    spec:
+      containers:
+      - name: ops-app
+        image: subhojit07das/linux-ops-pipeline:v1
+        ports:
+        - containerPort: 5000
